@@ -3,40 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Games | Console Collection</title>
+  <title>cooogameplay | PS4 Game Library</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header>
-    <a href="index.html" class="logo">MY <span>GAMES</span></a>
+    <a href="index.html" class="logo"><span>cooo</span>gameplay</a>
     <nav class="nav-links">
-      <a href="index.html" class="active">Library</a>
+      <a href="index.html" class="active">PS4 Library</a>
     </nav>
   </header>
 
   <main class="container">
     <section class="hero">
-      <h1>Console Game Library</h1>
-      <p>Select a title below to explore controls, characters, and full mission checklists.</p>
+      <h1>PS4 Game Library</h1>
+      <p>Select a title below to explore controls, characters, and mission guides.</p>
     </section>
 
-    <!-- Scalable Platform Tabs for future expansion -->
-    <div class="platform-tabs">
-      <button class="tab-btn active">PS4</button>
-      <button class="tab-btn coming-soon" title="Coming Soon">PS5 (Soon)</button>
-      <button class="tab-btn coming-soon" title="Coming Soon">Switch (Soon)</button>
-    </div>
-
     <section class="game-grid">
-      <!-- Clickable GTA 5 Card pointing to gta5/ folder -->
-      <a href="gta5/index.html" class="game-card clickable">
-        <div class="card-banner gta-banner">
+      <!-- Clickable GTA 5 Card -->
+      <a href="ps4/gta5/index.html" class="game-card clickable">
+        <div class="card-cover-wrap">
           <span class="badge">PS4</span>
-          <h2>Grand Theft Auto V</h2>
-          <span style="color: #2ecc71; font-weight: 600; margin-top: 6px;">Los Santos & Blaine County</span>
+          <img src="ps4/gta5/img/cover.jpg" alt="Grand Theft Auto V PS4 Cover Art" class="card-cover">
         </div>
         <div class="card-body">
+          <h2>Grand Theft Auto V</h2>
           <p>Explore the full PS4 guide including release details, DualShock 4 controls, main protagonists, and all story & side missions.</p>
           <span class="card-action">Enter Game Hub &rarr;</span>
         </div>
@@ -44,12 +37,12 @@
 
       <!-- Unclickable RDR2 Placeholder Card -->
       <div class="game-card disabled" aria-disabled="true">
-        <div class="card-banner rdr2-banner">
+        <div class="card-cover-wrap">
           <span class="badge locked">COMING SOON</span>
-          <h2>Red Dead Redemption 2</h2>
-          <span style="color: #fca5a5; font-weight: 600; margin-top: 6px;">Placeholder Image / Under Construction</span>
+          <img src="ps4/rdr2/img/cover.jpg" alt="Red Dead Redemption 2 PS4 Cover Art" class="card-cover">
         </div>
         <div class="card-body">
+          <h2>Red Dead Redemption 2</h2>
           <p>PS4 guide for Arthur Morgan and the Van der Linde gang is currently locked. Check back soon for controls and mission logs.</p>
           <span class="card-action" style="color: #94a3b8;">Page Not Built Yet</span>
         </div>
