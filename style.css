@@ -520,3 +520,95 @@ th {
   opacity: 1;
   transform: translateX(-50%) translateY(-2px);
 }
+
+
+/* Mission & Side Quest Cards (Spacious Layout) */
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.mission-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.mission-card h3 {
+  font-size: 1.1rem;
+  color: #ffffff;
+  line-height: 1.35;
+  margin-bottom: 0.45rem;
+}
+
+.mission-num {
+  color: var(--gta-green);
+  font-weight: 800;
+  margin-right: 0.35rem;
+}
+
+.mission-summary {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.mission-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.note-tag {
+  background: #1e2436;
+  border: 1px solid #334155;
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 5px;
+}
+
+.note-tag.who {
+  border-color: var(--ps-blue);
+  color: #7dd3fc;
+}
+
+.note-tag.action {
+  border-color: rgba(46, 204, 113, 0.5);
+  color: #86efac;
+}
+
+.jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.jump-bar a {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  transition: 0.2s;
+}
+
+.jump-bar a:hover {
+  border-color: var(--gta-green);
+  color: var(--gta-green);
+}

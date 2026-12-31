@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GTA 5 Side Quests | cooogameplay</title>
+  <link rel="stylesheet" href="../../style.css">  
+  <link rel="stylesheet" href="../../theme.css">
+</head>
+<body>
+  <header>
+    <a href="../../index.html" class="logo">&larr; <span>cooo</span>gameplay</a>
+    <nav class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="controls.html">PS4 Controls</a>
+      <a href="characters.html">Main Characters</a>
+      <a href="missions.html">Story Missions</a>
+      <a href="side-quests.html" class="active">Side Quests</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Strangers &amp; Freaks (Side Quests)</h1>
+      <p>All 58 character-specific side missions across Los Santos and Blaine County</p>
+    </section>
+
+    <div class="jump-bar">
+      <a href="#" class="filter-link" data-filter="all" style="border-color: var(--gta-green); color: var(--gta-green);">All (58 Quests)</a>
+      <a href="#" class="filter-link" data-filter="franklin">Franklin (20 Quests)</a>
+      <a href="#" class="filter-link" data-filter="michael">Michael (18 Quests)</a>
+      <a href="#" class="filter-link" data-filter="trevor">Trevor (20 Quests)</a>
+    </div>
+
+    <div class="quest-group" data-group="franklin">
+      <h2 class="group-heading"><span>FRANKLIN //</span> 20 Side Quests</h2>
+      <div id="grid-franklin" class="mission-grid"></div>
+    </div>
+
+    <div class="quest-group" data-group="michael">
+      <h2 class="group-heading"><span>MICHAEL //</span> 18 Side Quests</h2>
+      <div id="grid-michael" class="mission-grid"></div>
+    </div>
+
+    <div class="quest-group" data-group="trevor">
+      <h2 class="group-heading"><span>TREVOR //</span> 20 Side Quests</h2>
+      <div id="grid-trevor" class="mission-grid"></div>
+    </div>
+  </main>
+
+  <script>
+    const sideQuests = {
+      franklin: [
+        { title: "Pulling Favors (5 Missions)", desc: "Pulling Favors, Pulling Another Favor, Pulling Favors Again, Still Pulling Favors, Pulling One Last Favor: Franklin covers tow-truck shifts for Tonya's boyfriend JB around South LS.", who: "Tonya Wiggins", extra: "Tow Truck" },
+        { title: "Shift Work (Hao's Street Races)", desc: "Franklin races Hao's tuner crew at night through downtown Los Santos, unlocking 5 repeatable street races.", who: "Hao", action: "Illegal Street Racing" },
+        { title: "Paparazzo (5 Missions)", desc: "Paparazzo, The Sex Tape, The Meltdown, The Highness, Reality Check: Franklin helps photographer Beverly snap candid photos of Vinewood celebrities.", who: "Beverly Felton", extra: "Bati 801 Bike & Camera" },
+        { title: "Grass Roots — Franklin & The Smoke-In", desc: "Franklin hauls two broken-down stash vehicles across Los Santos for activist Barry, who skips his own City Hall rally.", who: "Barry", extra: "Duneloader & Police Evasion" },
+        { title: "Exercising Demons — Franklin", desc: "Franklin challenges fitness fanatic Mary-Ann Quinn to a grueling triathlon across Paleto Bay.", who: "Mary-Ann Quinn", extra: "Swim, Bike & Foot Race" },
+        { title: "Dom's Extreme Stunts (4 Missions)", desc: "Risk Assessment, Liquidity Risk, Targeted Risk, Uncalculated Risk: Adrenaline seeker Dom convinces Franklin to parachute off Maze Bank Tower, a cargo plane, and the Land Act Dam.", who: "Dom Beasley", extra: "Parachutes, ATV & Bati Bike" },
+        { title: "Far Out & The Final Frontier", desc: "UFO enthusiast Omega asks Franklin to collect all 50 Spaceship Parts across San Andreas for a custom Space Docker buggy.", who: "Omega", extra: "50 Collectibles & Space Docker" },
+        { title: "A Starlet in Vinewood", desc: "Unlocked after collecting all 50 Letter Scraps—Franklin confronts studio figure Peter Dreyfuss over the 1975 Leonora Johnson mystery.", who: "Peter Dreyfuss", action: "50 Letter Scraps & Pursuit" },
+        { title: "The Last One (100% Bonus)", desc: "Unlocked only after reaching 100% total game completion—Franklin tracks a Sasquatch through the woods of Chiliad Mountain.", who: "The Hunter", action: "100% Unlockable Quest" }
+      ],
+      michael: [
+        { title: "Grass Roots — Michael", desc: "Michael visits Barry in Legion Square and experiences a wild hallucination battling waves of sci-fi aliens with a minigun.", who: "Barry", action: "Sci-Fi Hallucination" },
+        { title: "Exercising Demons — Michael", desc: "Michael races hyper-competitive jogger Mary-Ann along the Del Perro boardwalk on foot.", who: "Mary-Ann Quinn", extra: "Foot Race" },
+        { title: "Death at Sea & What Lies Beneath", desc: "Abigail Mathers hires Michael to dive underwater in a submersible and recover all 30 Submarine Pieces from her husband's wreck.", who: "Abigail Mathers", extra: "Submersible & 30 Ocean Pieces" },
+        { title: "The Epsilon Program (8-Mission Chain)", desc: "Seeking, Accepting, Assuming, Chasing, Bearing, Delivering, Exercising, and Unknowing the Truth: Michael donates cash, delivers rare cars, wears robes for 10 days, and runs 5 miles in the desert—ending in a choice to walk away with $2.1M.", who: "Cris Formage, Marnie", action: "Finale Escape ($2.1M)", extra: "Velum Plane & Tailgater" },
+        { title: "Vinewood Tours (4 Missions)", desc: "Vinewood Souvenirs — Willie, Tyler, Kerry, Mark: British tourists Nigel and Mrs. Thornhill send Michael to collect celebrity items from Love Fist's Willie, Mark Fostenburg, and Kerry McIntosh.", who: "Nigel & Mrs. Thornhill", action: "Celebrity Memorabilia" },
+        { title: "The Last Act (Vinewood Finale)", desc: "Michael and Trevor pick up actor Al Di Napoli in a hearse and race toward the railroad tracks before deciding his fate.", who: "Michael, Trevor, Al Di Napoli", extra: "Romero Hearse & Train" },
+        { title: "Abandonment Issues (Friedlander Finale)", desc: "Michael confronts his therapist Dr. Friedlander as he tries to leave Los Santos with a book deal based on Michael's sessions.", who: "Dr. Isiah Friedlander", extra: "Car Chase" }
+      ],
+      trevor: [
+        { title: "Rampages (5 Missions)", desc: "Rednecks, Vagos, Ballas, Military, Hipsters: Five timed action challenges across Blaine County and Los Santos using heavy weapons.", who: "Trevor", action: "5 Timed Challenges" },
+        { title: "Special Bonds (4 Bail-Bond Bounties)", desc: "Bail bondsman Maude Eccles sends Trevor emailed photos to track down and apprehend four bail jumpers: Ralph Ostrowski, Larry Tupper, Glenn Scoville, and Curtis Weaver.", who: "Maude Eccles", action: "4 Bounty Hunts" },
+        { title: "Target Practice & Fair Game", desc: "Neighbor Cletus Ewing tests Trevor's aim on satellite dishes and tires, then takes him wildlife tracking in the Paleto Forest.", who: "Cletus Ewing", extra: "Sniper Rifle & Forest Trek" },
+        { title: "The Civil Border Patrol (3 Missions)", desc: "The Civil Border Patrol, An American Welcome, Minute Man Blues: Vigilantes Joe and Josef recruit Trevor for desert patrols until Trevor turns the tables on them.", who: "Joe & Josef", action: "Stun Gun & Confrontation" },
+        { title: "Grass Roots — Trevor", desc: "Trevor meets Barry in Legion Square and experiences a wild hallucination battling circus clowns with an assault shotgun.", who: "Barry", action: "Circus Hallucination" },
+        { title: "Exercising Demons — Trevor", desc: "Trevor races Mary-Ann on mountain bikes down Mount Chiliad and across Raton Canyon.", who: "Mary-Ann Quinn", extra: "Mountain Bike Race" },
+        { title: "Mrs. Philips & Damaged Goods", desc: "After the main story, Trevor's estranged mother appears in his trailer asking him to find a Deludamol delivery van.", who: "Mrs. Philips", extra: "Rumpo Delivery Van" }
+      ]
+    };
+
+    Object.entries(sideQuests).forEach(([char, list]) => {
+      const container = document.getElementById(`grid-${char}`);
+      container.innerHTML = list.map(q => `
+        <div class="mission-card">
+          <div>
+            <h3>${q.title}</h3>
+            <p class="mission-summary">${q.desc}</p>
+          </div>
+          <div class="mission-notes">
+            <span class="note-tag who">${q.who}</span>
+            ${q.action ? `<span class="note-tag action">${q.action}</span>` : ""}
+            ${q.extra ? `<span class="note-tag">${q.extra}</span>` : ""}
+          </div>
+        </div>
+      `).join("");
+    });
+
+    document.querySelectorAll(".filter-link").forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        const group = link.dataset.filter;
+        document.querySelectorAll(".filter-link").forEach(l => {
+          l.style.borderColor = "";
+          l.style.color = "";
+        });
+        link.style.borderColor = "var(--gta-green)";
+        link.style.color = "var(--gta-green)";
+
+        document.querySelectorAll(".quest-group").forEach(section => {
+          section.style.display = (group === "all" || section.dataset.group === group) ? "block" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

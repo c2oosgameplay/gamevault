@@ -3,48 +3,150 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GTA 5 Missions & Side Quests | cooogameplay</title>
-  <link rel="stylesheet" href="../../style.css">
+  <title>GTA 5 Story Missions | cooogameplay</title>
+  <link rel="stylesheet" href="../../style.css">  
+  <link rel="stylesheet" href="../../theme.css">
 </head>
 <body>
-
   <header>
     <a href="../../index.html" class="logo">&larr; <span>cooo</span>gameplay</a>
     <nav class="nav-links">
       <a href="index.html">Overview</a>
       <a href="controls.html">PS4 Controls</a>
       <a href="characters.html">Main Characters</a>
-      <a href="missions.html" class="active">Story & Side Quests</a>
+      <a href="missions.html" class="active">Story Missions</a>
+      <a href="side-quests.html">Side Quests</a>
     </nav>
   </header>
 
   <main class="container">
     <section class="hero">
-      <h1>Story & Side Quests</h1>
-      <p>69 main story missions (plus alternate heist setups & 3 endings) and 58 Strangers & Freaks side missions</p>
+      <h1>Main Story Missions</h1>
+      <p>All 69 main story missions (including alternate heist branches &amp; 3 endings)</p>
     </section>
 
-    <div class="section-card">
-      <h2>Main Story Acts & Key Heists</h2>
-      <ul class="quest-list">
-        <li><strong>Act 1 — Los Santos Intro (15 Missions):</strong> Starts with <em>Prologue</em> and <em>Franklin and Lamar</em>, culminating in <em>The Jewel Store Job</em>.</li>
-        <li><strong>Act 2 — Blaine County & Trevor (13 Missions):</strong> Begins with <em>Mr. Philips</em> and leads into <em>The Merryweather Heist</em>.</li>
-        <li><strong>Act 3 — FIB Operations (15 Missions):</strong> Features <em>Blitz Play</em>, <em>The Paleto Score</em>, and <em>Monkey Business</em>.</li>
-        <li><strong>Act 4 — Fallout & Union Depository (17 Missions):</strong> Covers <em>Bury the Hatchet</em>, <em>The Bureau Raid</em>, and <em>The Big Score</em>.</li>
-        <li><strong>Finale Choices (3 Endings):</strong> Choose between <em>Something Sensible</em>, <em>The Time's Come</em>, or the canon <em>The Third Way</em>.</li>
-      </ul>
+    <div class="jump-bar">
+      <a href="#" class="filter-link" data-filter="all" style="border-color: var(--gta-green); color: var(--gta-green);">All Acts (69 Missions)</a>
+      <a href="#" class="filter-link" data-filter="act1">Act 1: Los Santos</a>
+      <a href="#" class="filter-link" data-filter="act2">Act 2: Trevor &amp; Blaine</a>
+      <a href="#" class="filter-link" data-filter="act3">Act 3: FIB &amp; Paleto</a>
+      <a href="#" class="filter-link" data-filter="act4">Act 4: Union Depository</a>
+      <a href="#" class="filter-link" data-filter="endings">Finales</a>
     </div>
 
-    <div class="section-card">
-      <h2>Strangers & Freaks (Side Quests by Character)</h2>
-      <ul class="quest-list">
-        <li><strong>Franklin Clinton (20 Missions):</strong> Tow-truck favors for Tonya, street races for Hao, paparazzi jobs for Beverly, and Dom's extreme stunts.</li>
-        <li><strong>Michael De Santa (18 Missions):</strong> The 8-part Epsilon Program cult chain, submarine parts for Abigail, and Dr. Friedlander sessions.</li>
-        <li><strong>Trevor Philips (20 Missions):</strong> 5 Rampages, bail-bond bounties for Maude, celebrity souvenirs for Nigel, and Cletus hunting challenges.</li>
-        <li><strong>100% Completion Bonus:</strong> Unlock <em>The Last One</em> with Franklin after reaching 100% total game completion.</li>
-      </ul>
-    </div>
+    <div class="quest-group" data-group="act1"><h2 class="group-heading"><span>ACT 01 //</span> Los Santos &amp; The Jewel Store Job</h2><div id="grid-act1" class="mission-grid"></div></div>
+    <div class="quest-group" data-group="act2"><h2 class="group-heading"><span>ACT 02 //</span> Trevor Philips &amp; The Merryweather Heist</h2><div id="grid-act2" class="mission-grid"></div></div>
+    <div class="quest-group" data-group="act3"><h2 class="group-heading"><span>ACT 03 //</span> FIB Operations &amp; The Paleto Score</h2><div id="grid-act3" class="mission-grid"></div></div>
+    <div class="quest-group" data-group="act4"><h2 class="group-heading"><span>ACT 04 //</span> Fallout, The Bureau Raid &amp; The Big Score</h2><div id="grid-act4" class="mission-grid"></div></div>
+    <div class="quest-group" data-group="endings"><h2 class="group-heading"><span>FINALE //</span> The Three Endgame Choices</h2><div id="grid-endings" class="mission-grid"></div></div>
   </main>
 
+  <script>
+    const m = {
+      act1: [
+        ["#01","Prologue","2004 Ludendorff bank heist goes sideways, leading to Michael entering witness protection.","Michael, Trevor, Brad","Shootout & Getaway",""],
+        ["#02","Franklin and Lamar","Repossess two sports cars from Vespucci Beach and race through downtown LS.","Franklin, Lamar, Simeon","","Sports Cars & Police Chase"],
+        ["#03","Repossession","Track a green Bagger bike to Vespucci Beach, sparking a Vagos shootout.","Franklin, Lamar","Vagos Gunfight","Western Bagger Bike"],
+        ["#04","Complications","Sneak into Michael's mansion to repo Jimmy's SUV, only for Michael to intercept Franklin.","Franklin, Michael, Jimmy","","Stealth & BeeJay XL SUV"],
+        ["#05","Father/Son","Michael and Franklin rescue Jimmy from thieves hauling Michael's stolen yacht on the highway.","Michael, Franklin, Jimmy","Highway Pursuit","Amanda's Sentinel"],
+        ["#06","Chop","Grab Ballas member D in a van and use Chop to track him through a rail yard.","Franklin, Lamar, Chop","","Speedo Van & Dog Tracking"],
+        ["#07","Marriage Counseling","Michael pulls down a hillside stilt house, angering cartel boss Martin Madrazo.","Michael, Franklin, Madrazo","Car Chase","Bison Pickup"],
+        ["#08","Daddy's Little Girl","Race Jimmy on bikes at Vespucci Beach, then swim out to rescue Tracey from a yacht.","Michael, Jimmy, Tracey","","Bicycle & Seashark Jet Ski"],
+        ["#09","Friend Request","Infiltrate Lifeinvader HQ disguised as a coder and sabotage CEO Jay Norris's prototype phone.","Michael, Lester","","Stealth & Sabotage"],
+        ["#10","The Long Stretch","Franklin, Lamar, and Stretch walk into a Ballas ambush at a recycling plant.","Franklin, Lamar, Stretch","Heavy Gang & Police Shootout",""],
+        ["#11","Casing the Jewel Store","Scout Vangelico Fine Jewelry with camera glasses and pick Loud or Smart approach.","Michael, Lester","","Recon & Heist Planning"],
+        ["#12A","Carbine Rifles (Loud)","Hijack an LSPD tactical van carrying heavy assault rifles for the Loud approach.","Michael","Police Ambush","Police Transporter"],
+        ["#12B","Bugstars Equipment (Smart)","Steal a Bugstars pest-control van from the docks for the Smart gas approach.","Michael","","Stealth Theft & Bugstars Van"],
+        ["#13B","BZ Gas Grenades (Smart)","Intercept a Humane Labs convoy on the highway to steal knockout gas canisters.","Michael","Convoy Hijack","Benson Truck"],
+        ["#14","The Jewel Store Job","Rob Vangelico to pay off Madrazo, escaping on dirt bikes through the LS River tunnels.","Michael, Franklin, Crew","Heist & Police Pursuit","Sanchez Dirt Bikes"]
+      ],
+      act2: [
+        ["#15","Mr. Philips","Seeing Michael's quote on TV, Trevor wipes out The Lost MC across Blaine County.","Trevor, Ron, Wade","Trailer Park Shootout","Bodhi Truck"],
+        ["#16","Trevor Philips Industries","Defend Trevor's Sandy Shores meth lab from rival Aztec gangsters alongside Chef.","Trevor, Chef, Tao Cheng","Wave Defense Shootout",""],
+        ["#17","Nervous Ron","Snipe Lost MC guards at Sandy Shores Airfield and fly a Cuban 800 plane to drop weapons.","Trevor, Ron","Night Sniping","Cuban 800 Plane"],
+        ["#18","Crystal Maze","Sneak onto the O'Neil brothers' ranch and burn down their farmhouse lab.","Trevor","Farmhouse Gunfight",""],
+        ["#19","Friends Reunited","Plant sticky bombs across Stab City trailers before driving to Los Santos with Wade.","Trevor, Wade","Demolition","Bodhi Truck"],
+        ["#20","Fame or Shame","Reunite at Michael's house before chasing Lazlow in a semi-truck to save Tracey.","Michael, Trevor, Tracey","","Phantom Semi-Truck Chase"],
+        ["#21","Dead Man Walking","FIB agent Dave Norton forces Michael to infiltrate the Los Santos coroner's building.","Michael, Dave Norton","Morgue Escape Shootout",""],
+        ["#22","Did Somebody Say Yoga?","A yoga session with Fabien ends with Jimmy drugging Michael, leaving him hallucinating in the sky.","Michael, Amanda, Jimmy","","Freefall Sequence"],
+        ["#23","Three's Company","Michael rappels down the IAA building while Trevor flies and Franklin snipes to extract Kerimov.","Michael, Franklin, Trevor","Rappel & Sniper Fight","Frogger Helicopter"],
+        ["#24","Hood Safari","Franklin, Trevor, and Lamar walk into a Ballas trap on Grove Street and escape on Jet Skis.","Franklin, Trevor, Lamar","Grove Street Shootout","Seashark Jet Skis"],
+        ["#25","Scouting the Port","Work a dock crane with Floyd to scout a Merryweather freighter and choose an approach.","Trevor, Floyd, Wade","","Port Handler Crane"],
+        ["#26","Minisub (Setup)","Steal a yellow submersible off a Merryweather test ship at the Los Santos docks.","Trevor, Floyd","","Submersible & Dinghy Boat"],
+        ["#27B","Cargobob (Offshore Setup)","Infiltrate Fort Zancudo military base to steal a heavy-lift Cargobob helicopter.","Trevor","Military Base Escape","Cargobob Helicopter"],
+        ["#28","The Merryweather Heist","Steal an experimental superweapon—only for Lester to force Trevor to return it.","Michael, Franklin, Trevor","Merryweather Gunfight","Submersible & Chopper"]
+      ],
+      act3: [
+        ["#29–32","Blitz Play Setups (4 Tasks)","Gather Masks, Boiler Suits, a Trashmaster truck, and a Tow Truck for an armored car ambush.","Michael, Franklin, Trevor","","Trashmaster & Tow Truck"],
+        ["#33","Blitz Play","Ram a Gruppe Sechs armored truck for the FIB and survive a massive LSPD SWAT siege.","Michael, Franklin, Trevor","Heavy SWAT Shootout","Tow Truck & Trashmaster"],
+        ["#34","By the Book","Extract intel from Mr. K while Michael and Dave snipe a target in Chumash.","Michael, Trevor, Dave, Steve","Sniper Takedown",""],
+        ["#35","Mr. Richards","Fight off Rocco Pelosi's thugs on a movie set to protect producer Solomon Richards.","Michael, Solomon, Rocco","Fistfight & Chopper Flight","Frogger Helicopter"],
+        ["#36","I Fought the Law...","Pose as highway patrol officers to steal two rare supercars for Devin Weston.","Michael, Franklin, Trevor","","Police Bikes, Entity & Cheetah"],
+        ["#37","Eye in the Sky","Use a police chopper's thermal scanner while Franklin tracks down and steals a Z-Type.","Franklin, Trevor, Devin","","Police Maverick & Z-Type"],
+        ["#38","Caida Libre","Shoot down Javier Madrazo's private jet with a sniper van and chase the wreckage on a dirt bike.","Michael, Trevor, Madrazo","Jet Takedown & Chase","Sanchez Dirt Bike"],
+        ["#39","Deep Inside","Sneak onto a movie set and steal a gadget-equipped JB 700 spy car with ejector seat.","Franklin, Molly","","JB 700 Spy Car"],
+        ["#40","Minor Turbulence","Fly a crop duster inside a Merryweather cargo plane mid-air and parachute out.","Trevor, Ron","Mid-Air Shootout & Skydive","Duster & Cargo Plane"],
+        ["#41–42","Paleto Setup & Military Hardware","Scout Blaine County Savings Bank and ambush an army convoy for heavy armor.","Michael, Trevor, Lester","Army Convoy Ambush","Barracks Military Truck"],
+        ["#43","Predator","Snipe the surviving O'Neil brothers in Raton Canyon while Franklin and Chop track them.","Michael, Franklin, Trevor","Thermal Sniping","Police Chopper"],
+        ["#44","The Paleto Score","In Juggernaut armor with miniguns, battle the Army through Paleto Bay and escape by train.","Michael, Franklin, Trevor","Minigun Rampage vs Army","Bulldozer & Freight Train"],
+        ["#45","Derailed","Jump a dirt bike onto a moving train while Michael drives a boat below to steal an artifact.","Michael, Trevor","Train Hijack & Boat Escape","Sanchez Bike & Dinghy"],
+        ["#46","Monkey Business","Break into Humane Labs underwater to steal a neurotoxin canister for the FIB.","Michael, Trevor, Dave","Lab Shootout","Cargobob & Container"],
+        ["#47","Hang Ten","Return Patricia Madrazo to Martin and take over the Vanilla Unicorn strip club.","Trevor, Patricia, Madrazo","","Story Cutscene"]
+      ],
+      act4: [
+        ["#48","Surveying the Score","Scout the Union Depository by car and chopper to plan the biggest gold heist in history.","Michael, Trevor, Franklin","","Frogger Helicopter"],
+        ["#49","Bury the Hatchet","Trevor uncovers the truth in North Yankton just before Cheng's Triad captures Michael.","Michael, Trevor, Wei Cheng","Graveyard Shootout","Snow Emperor & Plane"],
+        ["#50","Pack Man","Deliver Devin Weston's stolen supercars to Paleto Bay while fighting off police interceptors.","Franklin, Trevor, Lamar","Highway Carrier Chase","Packer Truck & JB 700"],
+        ["#51","Fresh Meat","Track Michael's phone to a Cypress Flats slaughterhouse and rescue him from the Triad.","Michael, Franklin","Slaughterhouse Gunfight",""],
+        ["#52","The Ballad of Rocco","Track down and confront Rocco Pelosi after he assaults studio boss Solomon Richards.","Michael, Solomon, Rocco","Car Chase & Takedown",""],
+        ["#53","Cleaning Out the Bureau","Tail an FIB janitor home to steal his badge and building blueprints.","Michael, Lester","","Tailing & Stealth"],
+        ["#54","Reuniting the Family","Rescue Jimmy, Tracey, and Amanda from their bad habits and reunite Michael's family.","Michael, Amanda, Jimmy","","Family Reconciliation"],
+        ["#55","Architect's Plans","Steal blueprints for the FIB headquarters from a downtown construction site.","Franklin","","Stealth & Escape"],
+        ["#56A","Fire Truck (Covert Setup)","Call emergency services to lure a fire truck out and steal it for the Covert FIB raid.","Franklin","","Fire Truck Theft"],
+        ["#57","The Bureau Raid","Infiltrate the FIB skyscraper (Fire Crew or Roof Entry) to wipe incriminating server files.","Michael, Franklin, Crew","FIB Building Shootout","Fire Truck / Parachute"],
+        ["#58","The Wrap Up","Survive a massive three-way ambush between corrupt FIB, IAA, and Merryweather at Kortz Center.","Michael, Trevor, Dave, Steve","Kortz Center Gunfight",""],
+        ["#59","Lamar Down","Storm the Paleto Forest sawmill together to rescue Lamar from the Ballas.","Michael, Franklin, Trevor","Sawmill Assault",""],
+        ["#60","Legal Trouble","Chase Devin Weston's lawyer Molly to LSIA airport as she steals Michael's movie reel.","Michael, Solomon, Molly","","Airport Runway Chase"],
+        ["#61","Meltdown","Rush home from the movie premiere to save Amanda and Tracey from Merryweather mercenaries.","Michael, Amanda, Tracey","Mansion Defense Shootout",""],
+        ["#62–65","The Big Score Setups","Steal Gauntlets & spike strips (Subtle) or a tunnel-boring Driller & Sidetracked train (Obvious).","Michael, Franklin, Trevor","","Gauntlets / Driller & Chopper"],
+        ["#66","The Big Score","Steal $200M in gold bullion from the Union Depository, escaping through LS or by chopper.","Michael, Franklin, Trevor","Massive Heist & Escape","Gauntlets / Buzzards"]
+      ],
+      endings: [
+        ["Ending A","Something Sensible","Franklin follows Steve Haines's order and hunts down Trevor across Blaine County.","Franklin, Michael, Trevor","High-Speed Pursuit",""],
+        ["Ending B","The Time's Come","Franklin accepts Devin Weston's demand and chases Michael to a power plant tower.","Franklin, Michael","Chase & Confrontation",""],
+        ["Ending C","The Third Way (Canon)","All three unite at the foundry to wipe out Merryweather, Devin Weston, Steve Haines, Wei Cheng, and Stretch.","Michael, Franklin, Trevor","Foundry Siege & 4 Takedowns",""]
+      ]
+    };
+
+    Object.entries(m).forEach(([act, list]) => {
+      document.getElementById(`grid-${act}`).innerHTML = list.map(([num, title, desc, who, action, extra]) => `
+        <div class="mission-card">
+          <div>
+            <h3><span class="mission-num">${num}</span> ${title}</h3>
+            <p class="mission-summary">${desc}</p>
+          </div>
+          <div class="mission-notes">
+            <span class="note-tag who">${who}</span>
+            ${action ? `<span class="note-tag action">${action}</span>` : ""}
+            ${extra ? `<span class="note-tag">${extra}</span>` : ""}
+          </div>
+        </div>
+      `).join("");
+    });
+
+    document.querySelectorAll(".filter-link").forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        const g = link.dataset.filter;
+        document.querySelectorAll(".filter-link").forEach(l => { l.style.borderColor = ""; l.style.color = ""; });
+        link.style.borderColor = "var(--gta-green)";
+        link.style.color = "var(--gta-green)";
+        document.querySelectorAll(".quest-group").forEach(sec => {
+          sec.style.display = (g === "all" || sec.dataset.group === g) ? "block" : "none";
+        });
+      });
+    });
+  </script>
 </body>
 </html>
+
