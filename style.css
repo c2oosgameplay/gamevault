@@ -612,3 +612,13 @@ th {
   border-color: var(--gta-green);
   color: var(--gta-green);
 }
+
+
+/* Prevent "not-allowed" cursor block on any disabled elements */
+.disabled,
+[disabled],
+[aria-disabled="true"],
+.coming-soon,
+.deal-tooltip {
+  cursor: default !important;
+}
