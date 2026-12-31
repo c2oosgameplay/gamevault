@@ -479,7 +479,7 @@ th {
   font-weight: 600;
 }
 
-/* Subtle Warm Gold Deal Tag & Tooltip */
+/* Warm Gold Tag Box & Stationary Top Tooltip */
 .deal-tooltip {
   position: relative;
   display: inline-flex;
@@ -512,14 +512,14 @@ th {
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.2s ease;
   z-index: 10;
 }
 
 .deal-tooltip:hover::after {
   opacity: 1;
-  transform: translateX(-50%) translateY(-2px);
 }
+
 
 
 /* Mission & Side Quest Cards (Spacious Layout) */
