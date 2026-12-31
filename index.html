@@ -4,8 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>cooogameplay | PS4 Game Library</title>
-  <link rel="stylesheet" href="style.css">  
-  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -23,22 +22,22 @@
     </section>
 
     <section class="game-grid">
-      <!-- Clickable GTA 5 Card -->
-      <a href="ps4/gta5/index.html" class="game-card clickable">
-        <div class="card-cover-wrap">
+      <!-- Clickable GTA 5 Card (With Selectable Text) -->
+      <div class="game-card clickable" style="cursor: pointer;" onclick="if (!window.getSelection().toString()) window.location.href='ps4/gta5/index.html';">
+        <a href="ps4/gta5/index.html" class="card-cover-wrap">
           <span class="badge">PS4</span>
           <img src="ps4/gta5/img/cover.jpg" alt="Grand Theft Auto V PS4 Cover Art" class="card-cover">
-        </div>
+        </a>
         <div class="card-body">
           <h2>Grand Theft Auto V</h2>
           <div class="purchase-row">
             <span class="purchase-tag">Dec 27, 2026 &bull; Best Buy &bull; $16.79</span>
             <span class="deal-tooltip" data-tip="Boxing Week Deal ($14.99 + tax)">&#127991;&#65039;</span>
           </div>
-          <p>Explore the full PS4 guide including release details, DualShock 4 controls, main protagonists, and all story & side missions.</p>
-          <span class="card-action">Enter Game Hub &rarr;</span>
+          <p>Explore the full PS4 guide including release details, DualShock 4 controls, main protagonists, and all story &amp; side missions.</p>
+          <a href="ps4/gta5/index.html" class="card-action" style="text-decoration: none;">Enter Game Hub &rarr;</a>
         </div>
-      </a>
+      </div>
 
       <!-- Unclickable RDR2 Placeholder Card -->
       <div class="game-card disabled" aria-disabled="true">
