@@ -21,7 +21,7 @@ body {
   background-color: var(--bg-dark);
   color: var(--text-main);
   font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  line-height: 1.6;
+  line-height: 1.65;
   min-height: 100vh;
 }
 
@@ -84,7 +84,7 @@ header {
 /* Hero Banner */
 .hero {
   text-align: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.75rem;
 }
 
 .hero h1 {
@@ -234,21 +234,38 @@ header {
   font-size: 1.05rem;
 }
 
-/* Character Portrait Cards */
+/* Character Page Styling (Spacious & Scannable) */
+.group-heading {
+  font-size: 1.35rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #ffffff;
+  margin: 2.75rem 0 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.group-heading span {
+  color: var(--gta-green);
+}
+
 .character-card {
   display: flex;
-  gap: 1.5rem;
+  gap: 1.75rem;
   align-items: flex-start;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 10px;
-  padding: 1.5rem;
+  border-radius: 12px;
+  padding: 1.75rem;
   margin-bottom: 1.5rem;
 }
 
 .character-portrait {
-  width: 140px;
-  height: 140px;
+  width: 150px;
+  height: 150px;
   object-fit: cover;
   object-position: top center;
   border-radius: 10px;
@@ -257,11 +274,84 @@ header {
   background: #0d111a;
 }
 
+.character-info {
+  flex: 1;
+}
+
 .character-info h2 {
+  color: #ffffff;
+  font-size: 1.45rem;
+  margin-bottom: 0.65rem;
+}
+
+.meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.pill {
+  background: #1e2436;
+  border: 1px solid #334155;
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+
+.pill.accent {
+  border-color: var(--ps-blue);
+  color: #7dd3fc;
+}
+
+.character-bio {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  margin-bottom: 1rem;
+}
+
+.ability-callout {
+  background: rgba(46, 204, 113, 0.08);
+  border-left: 3px solid var(--gta-green);
+  padding: 0.75rem 1rem;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.92rem;
+  color: #e2e8f0;
+}
+
+.ability-callout strong {
   color: var(--gta-green);
+}
+
+/* Supporting Character 2-Column Grid */
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.support-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.support-card h3 {
+  font-size: 1.15rem;
+  color: #ffffff;
   margin-bottom: 0.5rem;
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 0.4rem;
+}
+
+.support-card p {
+  color: var(--text-muted);
+  font-size: 0.93rem;
 }
 
 /* Subpage Elements */
@@ -360,4 +450,13 @@ th {
     align-items: center;
     text-align: center;
   }
+
+  .meta-pills {
+    justify-content: center;
+  }
+
+  .ability-callout {
+    text-align: left;
+  }
 }
+
