@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RDR2 Story Missions | cooogameplay</title>
+  <script src="../../head.js"></script>
+</head>
+<body>
+  <header>
+    <a href="../../index.html" class="logo">&larr; <span>cooo</span>gameplay</a>
+    <nav class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="controls.html">PS4 Controls</a>
+      <a href="characters.html">Main Characters</a>
+      <a href="missions.html" class="active">Story Missions</a>
+      <a href="side-quests.html">Side Quests</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Main Story Missions</h1>
+      <p>Chapters 1–6 plus the 2-part Epilogue across the American frontier</p>
+    </section>
+
+    <div class="jump-bar">
+      <a href="#" class="filter-link" data-filter="all" style="border-color: var(--gta-green); color: var(--gta-green);">All Chapters</a>
+      <a href="#" class="filter-link" data-filter="ch1">Ch. 1: Colter</a>
+      <a href="#" class="filter-link" data-filter="ch2">Ch. 2: Horseshoe Overlook</a>
+      <a href="#" class="filter-link" data-filter="ch3">Ch. 3: Clemens Point</a>
+      <a href="#" class="filter-link" data-filter="ch4">Ch. 4: Saint Denis</a>
+      <a href="#" class="filter-link" data-filter="ch5">Ch. 5: Guarma</a>
+      <a href="#" class="filter-link" data-filter="ch6">Ch. 6: Beaver Hollow</a>
+      <a href="#" class="filter-link" data-filter="epilogue">Epilogue</a>
+    </div>
+
+    <div class="quest-group" data-group="ch1"><h2 class="group-heading"><span>CHAPTER 01 //</span> Colter (Ambarino Mountains)</h2><div id="grid-ch1" class="mission-grid"></div></div>
+    <div class="quest-group" data-group="ch2"><h2 class="group-heading"><span>CHAPTER 02 //</span> Horseshoe Overlook (New Hanover)</h2><div id="grid-ch2" class="mission-grid"></div></div>
+    <div class="quest-group" data-group="ch3"><h2 class="group-heading"><span>CHAPTER 03 //</span> Clemens Point (Lemoyne)</h2><div id="grid-ch3" class="mission-grid"></div></div>
+    <div class="quest-group" data-group="ch4"><h2 class="group-heading"><span>CHAPTER 04 //</span> Shady Belle &amp; Saint Denis</h2><div id="grid-ch4" class="mission-grid"></div></div>
+    <div class="quest-group" data-group="ch5"><h2 class="group-heading"><span>CHAPTER 05 //</span> Guarma</h2><div id="grid-ch5" class="mission-grid"></div></div>
+    <div class="quest-group" data-group="ch6"><h2 class="group-heading"><span>CHAPTER 06 //</span> Beaver Hollow (Roanoke Ridge)</h2><div id="grid-ch6" class="mission-grid"></div></div>
+    <div class="quest-group" data-group="epilogue"><h2 class="group-heading"><span>EPILOGUE //</span> Pronghorn Ranch &amp; Beecher's Hope</h2><div id="grid-epilogue" class="mission-grid"></div></div>
+  </main>
+
+  <script>
+    const m = {
+      ch1: [
+        ["#01","Outlaws from the West","Fleeing Blackwater through a blizzard, Arthur and Dutch shelter in Colter and raid an O'Driscoll cabin.","Arthur, Dutch, Micah","Cabin Shootout","Horses"],
+        ["#02","Enter, Pursued by a Memory","Arthur and Javier ride into the snowy mountains to rescue an injured John Marston from wolves.","Arthur, Javier, John","Wolf Attack","Horses"],
+        ["#03","Old Friends","The gang ambushes an O'Driscoll camp in Ewing Basin and captures Kieran Duffy.","Arthur, Dutch, Kieran","Camp Raid",""],
+        ["#04","The Aftermath of Genesis","Arthur and Charles hunt deer in the snow with a bow to feed the starving camp.","Arthur, Charles","","Bow Hunting"],
+        ["#05","Who the Hell is Leviticus Cornwall?","The gang derails and robs Leviticus Cornwall's private train in the mountains.","Arthur, Dutch, Lenny","Train Heist","Dynamite & Train"],
+        ["#06","Eastward Bound","With the blizzard clearing, the gang packs their wagons and heads down to Horseshoe Overlook.","Arthur, Hosea, Charles","","Camp Wagons"]
+      ],
+      ch2: [
+        ["#07","Polite Society, Valentine Style","Arthur takes Uncle, Karen, Mary-Beth, and Tilly into Valentine and rescues Karen from a hotel room.","Arthur, Uncle, Karen","Saloon Brawl","Wagon"],
+        ["#08","Americans at Rest","A night out drinking in Valentine erupts into a massive mud-street fistfight.","Arthur, Javier, Charles","Bar Fight",""],
+        ["#09","Exit Pursued by a Bruised Ego","Hosea takes Arthur hunting a massive Legendary Grizzly Bear in Grizzlies East.","Arthur, Hosea","Bear Encounter","Shire Horse"],
+        ["#10","Paying a Social Call","Kieran leads Arthur, John, and Bill to Six Point Cabin to wipe out an O'Driscoll hideout.","Arthur, John, Bill, Kieran","Cabin Assault",""],
+        ["#11","A Quiet Time","Arthur and Lenny go drinking in Valentine's saloon, leading to one of the most iconic nights in the game.","Arthur, Lenny","","Saloon"],
+        ["#12","Blessed are the Meek?","Arthur breaks Micah out of the Strawberry jail, sparking a massive shootout across town.","Arthur, Micah","Town Shootout",""],
+        ["#13","Pouring Forth Oil (I–IV)","Arthur steals an oil wagon so John, Charles, and Sean can rob a passenger train at night.","Arthur, John, Charles, Sean","Train Robbery","Oil Wagon"],
+        ["#14","A Fisher of Men","Arthur takes young Jack Marston fishing by the river when Pinkerton agents Milton and Ross confront them.","Arthur, Jack, Milton","Story Encounter","Fishing Rod"],
+        ["#15","The Sheep and the Goats","Arthur and John herd sheep into Valentine before walking into a shootout with Cornwall's gunmen.","Arthur, John, Dutch","Valentine Shootout",""],
+        ["#16","A Strange Kindness","Arthur and Charles rescue a German family and move the gang's camp south to Clemens Point.","Arthur, Charles, Dutch","","Camp Move"]
+      ],
+      ch3: [
+        ["#17","The New South","Arthur goes fishing with Dutch and Hosea after helping deputies capture escaped prisoners.","Arthur, Dutch, Hosea","","Rowboat & Fishing"],
+        ["#18","Further Questions of Female Suffrage","Arthur drives a wagon for women's suffrage protesters in Rhodes before Lemoyne Raiders ambush them.","Arthur, Sadie","Raider Ambush","Wagon"],
+        ["#19","Advertising, the New American Art","Arthur and Hosea steal moonshine from Lemoyne Raiders and distribute it at the Braithwaite saloon.","Arthur, Hosea","Saloon Shootout","Wagon"],
+        ["#20","Horse Flesh for Dinner","Arthur, John, and Javier steal prized Braithwaite racehorses to sell to local horse fences.","Arthur, John, Javier","Stealth & Pursuit","Turkoman & Arabian Horses"],
+        ["#21","The Fine Joys of Tobacco","Arthur and Sean sneak into Caliga Hall at night and burn the Gray family's tobacco fields.","Arthur, Sean","Stealth & Arson",""],
+        ["#22","Blessed are the Peacemakers","A peace parley with Colm O'Driscoll turns into a trap where Arthur is captured and escapes.","Arthur, Dutch, Micah","Escape & Survival",""],
+        ["#23","A Short Walk in a Pretty Town","An ambush in Rhodes hits the gang hard, forcing Arthur, Bill, and Micah to fight their way out of town.","Arthur, Bill, Micah, Sean","Rhodes Ambush",""],
+        ["#24","Blood Feuds, Ancient and Modern","The entire gang storms Braithwaite Manor at night to find Jack Marston.","Arthur, Dutch, Gang","Mansion Assault",""],
+        ["#25","The Battle of Shady Belle","Arthur and John clear Lemoyne Raiders out of Shady Belle mansion to establish a new camp.","Arthur, John","Mansion Gunfight",""]
+      ],
+      ch4: [
+        ["#26","The Joys of Civilization","Arthur explores the bustling streets of Saint Denis while searching for Angelo Bronte.","Arthur, Dutch","","Saint Denis"],
+        ["#27","Angelo Bronte, a Man of Honor","Arthur and John clear grave robbers from a cemetery to win Bronte's favor and get Jack back.","Arthur, John, Bronte","Cemetery Shootout",""],
+        ["#28","Horsemen, Apocalypses","A sudden O'Driscoll assault forces the gang to defend the Shady Belle mansion.","Arthur, Sadie, Gang","Mansion Defense",""],
+        ["#29","Urban Pleasures","Acting on Bronte's tip, Dutch, Arthur, and Lenny rob the Saint Denis trolley station—only to find it's a setup.","Arthur, Dutch, Lenny","Trolley Escape Shootout","Trolley Car"],
+        ["#30","Revenge is a Dish Best Eaten","The gang storms Angelo Bronte's mansion at night and captures him on a boat in the bayou.","Arthur, Dutch, John","Mansion Raid","Boat"],
+        ["#31","Banking, the Old American Art","The gang robs the Lemoyne National Bank in Saint Denis, ending in a dramatic ship escape.","Arthur, Dutch, Hosea, Lenny","Massive Bank Heist","Steamer Ship"]
+      ],
+      ch5: [
+        ["#32","Welcome to the New World","Shipwrecked on the island of Guarma, Arthur and the survivors break free from Colonel Fussar's guards.","Arthur, Dutch, Micah, Bill","Chain-Gang Escape",""],
+        ["#33","Savagery Unleashed","Arthur rescues Javier from Fort Cinco Torres and helps local rebels defend their stronghold.","Arthur, Javier, Hercule","Fortress Defense",""],
+        ["#34","Hell Hath No Fury","Arthur mans a coastal cannon to sink a warship bombarding the island.","Arthur, Dutch, Hercule","Cannon & Naval Battle","Cannon"],
+        ["#35","Paradise Mercifully Departed","After defeating Colonel Fussar, the group boards a schooner back to Lemoyne.","Arthur, Dutch, Micah","Final Guarma Battle","Schooner Ship"]
+      ],
+      ch6: [
+        ["#36","That's Murfree Country","Arthur and Charles clear the Murfree Brood out of Beaver Hollow cave for a new camp.","Arthur, Charles","Cave Assault",""],
+        ["#37","Visiting Hours","Arthur and Sadie break John Marston out of Sisika Penitentiary using a hot-air balloon and rowboat.","Arthur, Sadie, John","Prison Break","Hot-Air Balloon & Boat"],
+        ["#38","Just a Social Call","Dutch, Arthur, and Micah confront Leviticus Cornwall at the Annesburg docks.","Arthur, Dutch, Micah","Annesburg Shootout",""],
+        ["#39","The King's Son","Arthur and Charles infiltrate Fort Wallace to rescue Eagle Flies from the U.S. Army.","Arthur, Charles, Eagle Flies","Fort Infiltration","Canoe"],
+        ["#40","My Last Boy","The gang rides alongside Eagle Flies and Native warriors to assault Cornwall Kerosene & Tar.","Arthur, Dutch, Eagle Flies","Oil Field Battle","Horses"],
+        ["#41","Our Best Selves","The gang robs an Army payroll train, where John is wounded and left behind by Dutch.","Arthur, Dutch, John, Sadie","Train Heist","Train"],
+        ["#42","Red Dead Redemption (Finale)","Arthur rescues Abigail, confronts Micah's betrayal, and helps John escape (4 Honor/Choice endings).","Arthur, John, Dutch, Micah","Final Showdown",""]
+      ],
+      epilogue: [
+        ["Epilogue I","The Wheel & Pronghorn Ranch (10 Missions)","Set in 1907, John Marston works honestly as a ranch hand to reunite with Abigail and Jack.","John, Abigail, Jack, Sadie","Ranch Defense","Wagon & Horses"],
+        ["Epilogue II","Beecher's Hope & American Venom (11 Missions)","John builds his family ranch with Uncle and Charles before climbing Mount Hagen with Sadie to confront Micah.","John, Sadie, Charles, Micah","Mount Hagen Showdown",""]
+      ]
+    };
+
+    Object.entries(m).forEach(([ch, list]) => {
+      document.getElementById(`grid-${ch}`).innerHTML = list.map(([num, title, desc, who, action, extra]) => `
+        <div class="mission-card">
+          <div>
+            <h3><span class="mission-num">${num}</span> ${title}</h3>
+            <p class="mission-summary">${desc}</p>
+          </div>
+          <div class="mission-notes">
+            <span class="note-tag who">${who}</span>
+            ${action ? `<span class="note-tag action">${action}</span>` : ""}
+            ${extra ? `<span class="note-tag">${extra}</span>` : ""}
+          </div>
+        </div>
+      `).join("");
+    });
+
+    document.querySelectorAll(".filter-link").forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        const g = link.dataset.filter;
+        document.querySelectorAll(".filter-link").forEach(l => { l.style.borderColor = ""; l.style.color = ""; });
+        link.style.borderColor = "var(--gta-green)";
+        link.style.color = "var(--gta-green)";
+        document.querySelectorAll(".quest-group").forEach(sec => {
+          sec.style.display = (g === "all" || sec.dataset.group === g) ? "block" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

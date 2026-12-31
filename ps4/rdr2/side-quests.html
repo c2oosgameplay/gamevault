@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RDR2 Side Quests | cooogameplay</title>
+  <script src="../../head.js"></script>
+</head>
+<body>
+  <header>
+    <a href="../../index.html" class="logo">&larr; <span>cooo</span>gameplay</a>
+    <nav class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="controls.html">PS4 Controls</a>
+      <a href="characters.html">Main Characters</a>
+      <a href="missions.html">Story Missions</a>
+      <a href="side-quests.html" class="active">Side Quests</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Stranger Missions &amp; Side Quests</h1>
+      <p>Major optional storylines, Legendary Gunslingers, Bounty Hunts, and collectibles</p>
+    </section>
+
+    <div class="jump-bar">
+      <a href="#" class="filter-link" data-filter="all" style="border-color: var(--gta-green); color: var(--gta-green);">All Side Quests</a>
+      <a href="#" class="filter-link" data-filter="strangers">Stranger Stories</a>
+      <a href="#" class="filter-link" data-filter="bounties">Gunslingers &amp; Bounties</a>
+      <a href="#" class="filter-link" data-filter="collectibles">Collectibles &amp; Challenges</a>
+    </div>
+
+    <div class="quest-group" data-group="strangers"><h2 class="group-heading"><span>STRANGERS //</span> Character Side Stories</h2><div id="grid-strangers" class="mission-grid"></div></div>
+    <div class="quest-group" data-group="bounties"><h2 class="group-heading"><span>BOUNTIES //</span> Gunslingers &amp; Wanted Posters</h2><div id="grid-bounties" class="mission-grid"></div></div>
+    <div class="quest-group" data-group="collectibles"><h2 class="group-heading"><span>EXPLORATION //</span> Collectibles &amp; Hunting Quests</h2><div id="grid-collectibles" class="mission-grid"></div></div>
+  </main>
+
+  <script>
+    const sq = {
+      strangers: [
+        ["The Veteran (4 Parts)","Arthur befriends one-legged Civil War veteran Hamish Sinclair at O'Creagh's Run, hunting a giant wolf, pike, and boar together.","Hamish Sinclair","Hunting & Fishing","Buell (Dutch Warmblood)"],
+        ["The Widow of Willard's Rest (3 Parts)","Arthur teaches grieving widow Charlotte Balfour how to hunt, skin animals, and shoot a rifle in Roanoke Ridge.","Charlotte Balfour","Survival & Shooting",""],
+        ["Arcadia for Amateurs (5 Parts)","Arthur helps clumsy wildlife photographer Albert Mason photograph wolves, wild horses, and alligators.","Albert Mason","Wildlife Escort",""],
+        ["Oh, Brother (3 Parts)","Twin brothers Acrisius and Proculus compete in ridiculous stunts in Valentine to impress the same woman.","Acrisius & Proculus","Target Shooting & Barrels",""],
+        ["The Artist's Way (4 Parts)","Eccentric French painter Charles Châtenay causes scandals across Saint Denis before Arthur helps him escape on a ferry.","Charles Châtenay","Saloon Brawl",""],
+        ["A Bright Bouncing Boy (2 Parts)","Inventor Marko Dragic tests a remote-controlled warship in Saint Denis and brings an electric robot to life in Doverhill.","Marko Dragic","RC Boat & Lightning",""],
+        ["The Mercies of Knowledge (7 Parts)","Professor Andrew Bell builds an electric chair in Saint Denis and hires Arthur to capture a test subject.","Prof. Andrew Bell","Bounty Capture",""],
+        ["Do Not Seek Absolution (2 Parts)","High-Honor Chapter 6 quest where Arthur helps Edith Downes and her son start a new life in Annesburg.","Edith & Archie Downes","High Honor Quest",""],
+        ["The Course of True Love (5 Parts)","Arthur plays secret messenger for star-crossed lovers Beau Gray and Penelope Braithwaite across Lemoyne.","Beau & Penelope","Train Escort",""]
+      ],
+      bounties: [
+        ["The Noblest of Men, and a Woman","Track down and duel four legendary outlaws—Billy Midnight, Black Belle, Emmet Granger, and Flaco Hernández—plus Jim 'Boy' Calloway.","4 Legendary Gunslingers","Quick-Draw Duels","Unique Custom Revolvers"],
+        ["Good, Honest, Snake Oil","Valentine's first bounty hunt—capture con artist Benedict Allbright in the Dakota River rapids.","Sheriff Malloy","Lasso & River Rescue",""],
+        ["Ellie Anne Swan (Valentine)","Track down the Black Widow near Scarlett Meadows and bring her back alive.","Sheriff Malloy","Bounty Hunt",""],
+        ["Lindsey Wofford (Saint Denis)","Assault Fort Brennand to capture the leader of the Lemoyne Raiders.","Saint Denis Police","Fort Assault",""],
+        ["Elias Green & Otis Skinner (Blackwater)","Epilogue bounty hunts tracking down Skinner Brothers gang leaders in Tall Trees.","Blackwater Police","Forest Ambush",""]
+      ],
+      collectibles: [
+        ["A Test of Faith (30 Dinosaur Bones)","Discover all 30 Dinosaur Bone locations across the map for paleontologist Deborah MacGuiness.","Deborah MacGuiness","30 Locations","Jawbone Knife"],
+        ["Geology for Beginners (10 Rock Carvings)","Locate all 10 hidden cliff carvings for time-traveler Francis Sinclair in West Elizabeth.","Francis Sinclair","10 Locations","Old Brass Compass"],
+        ["Smoking and Other Hobbies (144 Cards)","Collect all 12 sets of Cigarette Cards scattered across the world or bought from general stores.","Phineas T. Ramsbottom","144 Cards","Civil War Handcuffs"],
+        ["Duchesses and Other Animals","Collect rare egrets, orchids, and gator eggs in Bayou Nwa for exotic designer Algernon Wasp.","Algernon Wasp","Exotic Hunting","Algernon's Revolver"],
+        ["A Better World, A New Friend","Hunt 5 lists of 'Perfect' small animal carcasses for taxidermist Ms. Hobbs.","Ms. Hobbs","Perfect Pelts","Squirrel Statue"],
+        ["Master Hunter & Legendary Animals","Track 16 Legendary Animals across the map to craft unique trinkets and outfits at the Trapper.","The Trapper & Fence","Legendary Hunts","Stat-Boosting Trinkets"]
+      ]
+    };
+
+    Object.entries(sq).forEach(([grp, list]) => {
+      document.getElementById(`grid-${grp}`).innerHTML = list.map(([title, desc, who, action, extra]) => `
+        <div class="mission-card">
+          <div>
+            <h3>${title}</h3>
+            <p class="mission-summary">${desc}</p>
+          </div>
+          <div class="mission-notes">
+            <span class="note-tag who">${who}</span>
+            ${action ? `<span class="note-tag action">${action}</span>` : ""}
+            ${extra ? `<span class="note-tag">${extra}</span>` : ""}
+          </div>
+        </div>
+      `).join("");
+    });
+
+    document.querySelectorAll(".filter-link").forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        const g = link.dataset.filter;
+        document.querySelectorAll(".filter-link").forEach(l => { l.style.borderColor = ""; l.style.color = ""; });
+        link.style.borderColor = "var(--gta-green)";
+        link.style.color = "var(--gta-green)";
+        document.querySelectorAll(".quest-group").forEach(sec => {
+          sec.style.display = (g === "all" || sec.dataset.group === g) ? "block" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
